@@ -1,0 +1,282 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* MechShop Industrial Design System */
+
+@layer base {
+  :root {
+    /* Core Colors - Industrial Theme */
+    --background: 0 0% 100%;
+    --foreground: 220 20% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 20% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+
+    /* Industrial Orange - Primary Brand Color */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Steel Gray - Secondary */
+    --secondary: 220 15% 95%;
+    --secondary-foreground: 220 20% 15%;
+
+    /* Muted for backgrounds */
+    --muted: 220 15% 96%;
+    --muted-foreground: 220 10% 45%;
+
+    /* Accent - Lighter Orange */
+    --accent: 24 85% 96%;
+    --accent-foreground: 24 95% 40%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 24 95% 53%;
+
+    --radius: 0.5rem;
+
+    /* Custom Industrial Colors */
+    --steel: 220 15% 25%;
+    --steel-light: 220 15% 40%;
+    --steel-dark: 220 20% 12%;
+    --industrial-orange: 24 95% 53%;
+    --industrial-orange-dark: 24 95% 45%;
+    --success: 142 70% 45%;
+    --warning: 45 95% 50%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(24, 95%, 53%), hsl(24, 95%, 40%));
+    --gradient-steel: linear-gradient(180deg, hsl(220, 20%, 12%), hsl(220, 20%, 8%));
+    --gradient-hero: linear-gradient(135deg, hsl(220, 20%, 12%) 0%, hsl(220, 15%, 18%) 50%, hsl(24, 95%, 25%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(220 20% 10% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(220 20% 10% / 0.1), 0 2px 4px -2px hsl(220 20% 10% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(220 20% 10% / 0.1), 0 4px 6px -4px hsl(220 20% 10% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(220 20% 10% / 0.1), 0 8px 10px -6px hsl(220 20% 10% / 0.1);
+    --shadow-card: 0 2px 8px -2px hsl(220 20% 10% / 0.08), 0 4px 16px -4px hsl(220 20% 10% / 0.12);
+    --shadow-card-hover: 0 8px 24px -4px hsl(220 20% 10% / 0.15), 0 12px 32px -8px hsl(220 20% 10% / 0.1);
+
+    /* Sidebar */
+    --sidebar-background: 220 20% 12%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 20%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 25%;
+    --sidebar-ring: 24 95% 53%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 220 10% 95%;
+
+    --card: 220 18% 12%;
+    --card-foreground: 220 10% 95%;
+
+    --popover: 220 18% 12%;
+    --popover-foreground: 220 10% 95%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 220 10% 90%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 60%;
+
+    --accent: 220 15% 18%;
+    --accent-foreground: 24 95% 60%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 24 95% 53%;
+
+    --sidebar-background: 220 20% 6%;
+    --sidebar-foreground: 220 10% 90%;
+    --sidebar-primary: 24 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 220 10% 90%;
+    --sidebar-border: 220 15% 15%;
+    --sidebar-ring: 24 95% 53%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer components {
+  /* Industrial Button Styles */
+  .btn-industrial {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
+    @apply bg-primary text-primary-foreground hover:bg-industrial-orange-dark;
+    @apply shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+
+  .btn-industrial-outline {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
+    @apply border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .btn-steel {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
+    @apply bg-steel-dark text-primary-foreground hover:bg-steel;
+    @apply shadow-md hover:shadow-lg active:scale-[0.98];
+  }
+
+  /* Card Styles */
+  .card-industrial {
+    @apply bg-card rounded-lg border border-border shadow-card transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  .card-product {
+    @apply bg-card rounded-lg border border-border overflow-hidden;
+    @apply shadow-card transition-all duration-300;
+    @apply hover:shadow-card-hover hover:-translate-y-1;
+  }
+
+  /* Category Card */
+  .category-card {
+    @apply relative overflow-hidden rounded-lg bg-secondary;
+    @apply transition-all duration-300 cursor-pointer;
+    @apply hover:shadow-lg hover:-translate-y-1;
+  }
+
+  /* Navigation Styles */
+  .nav-link {
+    @apply relative font-medium text-foreground/80 transition-colors duration-200;
+    @apply hover:text-primary;
+  }
+
+  .nav-link-active {
+    @apply text-primary font-semibold;
+  }
+
+  /* Hero Section */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .steel-gradient {
+    background: var(--gradient-steel);
+  }
+
+  /* Badge Styles */
+  .badge-sale {
+    @apply inline-flex items-center px-2 py-1 text-xs font-bold;
+    @apply bg-destructive text-destructive-foreground rounded;
+  }
+
+  .badge-new {
+    @apply inline-flex items-center px-2 py-1 text-xs font-bold;
+    @apply bg-success text-primary-foreground rounded;
+  }
+
+  .badge-featured {
+    @apply inline-flex items-center px-2 py-1 text-xs font-bold;
+    @apply bg-primary text-primary-foreground rounded;
+  }
+
+  /* Price Display */
+  .price-current {
+    @apply text-2xl font-bold text-foreground;
+  }
+
+  .price-compare {
+    @apply text-lg text-muted-foreground line-through;
+  }
+
+  /* Input Styles */
+  .input-industrial {
+    @apply w-full px-4 py-3 rounded-lg border border-border bg-background;
+    @apply focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent;
+    @apply transition-all duration-200;
+  }
+
+  /* Skeleton Loading */
+  .skeleton {
+    @apply relative overflow-hidden bg-muted rounded;
+  }
+
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--background) / 0.4), transparent);
+    animation: shimmer 2s infinite;
+  }
+
+  /* Quantity Selector */
+  .qty-btn {
+    @apply w-10 h-10 flex items-center justify-center;
+    @apply border border-border bg-secondary rounded;
+    @apply hover:bg-muted transition-colors duration-200;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Filter Sidebar */
+  .filter-section {
+    @apply pb-4 mb-4 border-b border-border last:border-0;
+  }
+
+  .filter-checkbox {
+    @apply flex items-center gap-3 cursor-pointer;
+  }
+
+  /* Breadcrumb */
+  .breadcrumb-link {
+    @apply text-muted-foreground hover:text-primary transition-colors;
+  }
+
+  .breadcrumb-current {
+    @apply text-foreground font-medium;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out forwards;
+  }
+
+  .animate-fade-in-up {
+    animation: fade-in-up 0.5s ease-out forwards;
+  }
+
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
